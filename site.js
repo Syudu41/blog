@@ -131,7 +131,9 @@
     if (json) {
       const pre = document.createElement("pre");
       pre.className = "fig-data";
-      pre.textContent = JSON.stringify(JSON.parse(json.textContent), null, 2);
+      // a figure whose data doesn't parse shows the raw text instead of stopping the whole page
+      try { pre.textContent = JSON.stringify(JSON.parse(json.textContent), null, 2); }
+      catch (err) { pre.textContent = json.textContent; console.warn("figure data is not valid JSON:", err.message); }
       fig.append(pre);
       const btn = document.createElement("button");
       btn.textContent = "view data";
@@ -264,7 +266,8 @@
     const data = target?.querySelector('script[type="application/json"]');
     sec.querySelectorAll("select[data-options-from]").forEach((sel) => {
       if (!data) return;
-      const list = JSON.parse(data.textContent)[sel.dataset.optionsFrom] || [];
+      let list = [];
+      try { list = JSON.parse(data.textContent)[sel.dataset.optionsFrom] || []; } catch { /* reported above */ }
       list.forEach((v) => sel.add(new Option(v, v, false, v === sel.dataset.default)));
     });
     sec.querySelectorAll(".step select, .step input").forEach((el) =>

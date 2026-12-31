@@ -11,6 +11,7 @@ The Markdown it understands is listed in _template/post.md.
 """
 import datetime
 import html
+import json
 import pathlib
 import re
 import subprocess
@@ -101,7 +102,13 @@ def figure_html(name, description, slug):
         sys.exit(f"figure name '{name}' must be lowercase words joined by hyphens, like fedavg-round")
     if (ROOT / "figures" / f"{name}.js").exists():
         data = ROOT / slug / f"{name}.json"
-        inner = f'\n<script type="application/json">{data.read_text().strip()}</script>\n' if data.exists() else ""
+        inner = ""
+        if data.exists():
+            try:
+                json.loads(data.read_text())
+            except json.JSONDecodeError as err:
+                sys.exit(f"{slug}/{name}.json is not valid JSON (line {err.lineno}, column {err.colno}): {err.msg}")
+            inner = f'\n<script type="application/json">{data.read_text().strip()}</script>\n'
         return f'<{name} step="1">{inner}</{name}>', True
     warn(f"figure '{name}' isn't built yet (placeholder shown); ask for figures/{name}.js")
     desc = "".join(f"<p>{html.escape(l)}</p>" for l in description.strip().splitlines() if l.strip())
