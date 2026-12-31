@@ -58,6 +58,8 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
   font: 700 clamp(44px, 15vw, 104px)/0.95 "Caveat", "Bradley Hand", cursive;
   letter-spacing: -0.01em; margin: 40px 0 8px;
 }
+/* "Blog" drops one line, starting where it would on the first line (4.37em = "Sudarshan's ") */
+.index .blog-word { display: block; margin-left: 4.37em; color: var(--link-hover); }
 .index .list-head {
   font: 600 24px/1.2 var(--display); letter-spacing: -0.01em;
   margin: 36px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
