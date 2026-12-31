@@ -4,7 +4,7 @@
 #   tools/new-post.sh my-post "Post title" "One-line subtitle" "Federated learning, Security"
 #
 # Creates my-post/index.html from _template/ with the title, subtitle, today's date and
-# tags filled in, adds the post to the top of the list in index.html, and makes its share
+# tags filled in, adds the post to the top of the lists in index.html and README.md, and makes its share
 # image. Then open my-post/index.html and write inside <article>.
 # Run it from the top folder of the blog.
 set -euo pipefail
@@ -66,7 +66,15 @@ marker = '<ol class="post-list">\n'
 if marker not in home:
     sys.exit('index.html: could not find <ol class="post-list">')
 index.write_text(home.replace(marker, marker + entry, 1))
-print(f"created {slug}/index.html and added #{number} to index.html")
+
+# 3. the README's post list on GitHub
+readme = root / "README.md"
+text = readme.read_text()
+line_marker = "tools/new-post.sh adds new posts below this line -->\n"
+if line_marker in text:
+    line = f"- [{title}](https://syudu41.github.io/blog/{slug}/) · {today:%b} {today.day}, {today.year}" + (f" · {tags}" if tags else "") + "\n"
+    readme.write_text(text.replace(line_marker, line_marker + line, 1))
+print(f"created {slug}/index.html and added #{number} to index.html and README.md")
 PY
 
 tools/make-og.sh "$slug" "$title" "$subtitle"
