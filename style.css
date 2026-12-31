@@ -78,7 +78,7 @@ body.index > main { flex: 1; }
 .site-footer { margin-top: 48px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
 
 /* ---------- post ---------- */
-.post-head { margin-top: 36px; }
+.post-head { margin-top: 20px; }
 .post-head time, .post-head .updated { font: 13px var(--mono); color: var(--muted); letter-spacing: 0.02em; }
 .post-head .updated { margin-left: 4px; }
 .post-head h1 {
@@ -201,7 +201,11 @@ article > :last-child { margin-bottom: 56px; }
   body { font-size: 17px; }
   .site-header { padding-top: 24px; gap: 12px; }
   .site-header nav { gap: 14px; font-size: 14px; }
-  .post-head { margin-top: 24px; }
+.post-back { margin: 28px 0 0; font: 14px var(--mono); }
+.post-back a { text-decoration: none; color: var(--muted); }
+.post-back a:hover { color: var(--link-hover); text-decoration: underline; }
+  .post-back { margin-top: 20px; }
+  .post-head { margin-top: 14px; }
   .post-head h1 { font-size: 28px; }
   .post-head .subtitle { font-size: 17px; margin-bottom: 22px; }
   h2 { font-size: 22px; }
