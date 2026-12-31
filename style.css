@@ -13,7 +13,7 @@
   --code-bg: #ECEEF2;
   --note-bg: #EFF1F4;
 
-  --display: "Fraunces", Georgia, serif;                    /* post title + section headings */
+  --display: "Caveat", "Bradley Hand", cursive;             /* handwritten: blog title, post title + subtitle, section headings */
   --sans: "Roboto", "Helvetica Neue", Arial, sans-serif;     /* name + subtitle */
   --serif: "Lora", Georgia, serif;                           /* running text, also inside figures */
   --fig-text: var(--serif);
@@ -53,9 +53,9 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 .site-header nav a { text-decoration: none; white-space: nowrap; }
 
 /* ---------- homepage ---------- */
-/* the big handwritten title (Caveat, loaded only on the homepage); 15vw keeps it on one line on phones */
+/* the big handwritten title; 15vw keeps it on one line on phones */
 .index .blog-title {
-  font: 700 clamp(44px, 15vw, 104px)/0.95 "Caveat", "Bradley Hand", cursive;
+  font: 700 clamp(44px, 15vw, 104px)/0.95 var(--display);
   letter-spacing: -0.01em; margin: 40px 0 8px;
 }
 /* "Blog" drops one line, starting about where it would on the first line
@@ -73,7 +73,7 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 .blog-title .t-rb { right: -0.26em; }
 .blog-title .t-lb path, .blog-title .t-rb path { stroke: var(--ink); stroke-width: 3.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .index .list-head {
-  font: 600 24px/1.2 var(--display); letter-spacing: -0.01em;
+  font: 700 34px/1.1 var(--display);
   margin: 36px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
 }
 .post-list { list-style: none; margin: 0; padding: 0; }
@@ -107,11 +107,11 @@ body.index > main { flex: 1; }
 .post-head time, .post-head .updated { font: 13px var(--mono); color: var(--muted); letter-spacing: 0.02em; }
 .post-head .updated { margin-left: 4px; }
 .post-head h1 {
-  font: 600 34px/1.15 var(--display); letter-spacing: -0.015em;
-  margin: 8px 0 10px; max-width: var(--prose);
+  font: 700 54px/1.02 var(--display);
+  margin: 8px 0 8px; max-width: var(--prose);
 }
 .post-head .subtitle {
-  font: 400 19px/1.45 var(--sans); color: var(--muted);
+  font: 500 27px/1.25 var(--display); color: var(--muted);
   margin: 0 0 28px; max-width: var(--prose);
 }
 
@@ -119,9 +119,9 @@ article > p, article > h2, article > h3, article > ul, article > ol,
 article > pre, article > .note, article > blockquote { max-width: var(--prose); }
 article > figure.fig { max-width: var(--prose); margin: 32px 0; }
 
-/* section headings: bold Fraunces, between the title and the body in size */
-h2 { font: 600 25px/1.25 var(--display); letter-spacing: -0.01em; margin: 44px 0 14px; }
-h3 { font: 600 20px/1.3 var(--display); margin: 32px 0 8px; }
+/* section headings: bold Caveat, like the titles (Caveat runs small, so sizes are larger) */
+h2 { font: 700 36px/1.1 var(--display); margin: 44px 0 12px; }
+h3 { font: 700 28px/1.15 var(--display); margin: 32px 0 6px; }
 p { margin: 0 0 1.1em; }
 
 code { font: 0.82em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
@@ -206,7 +206,7 @@ a.cite { font: 0.8em var(--mono); white-space: nowrap; }
   max-width: var(--prose); margin-top: 40px; padding-top: 4px; border-top: 1px solid var(--rule);
   font-size: 15.5px; line-height: 1.55;
 }
-.notes h2, .references h2 { font-size: 19px; margin: 16px 0 10px; }
+.notes h2, .references h2 { font-size: 28px; margin: 16px 0 8px; }
 .notes ol, .references ol { padding-left: 2.2em; margin: 0; }
 .notes li, .references li { margin-bottom: 0.6em; padding-left: 0.2em; }
 .notes li::marker, .references li::marker { font: 13px var(--mono); color: var(--muted); }
@@ -231,9 +231,9 @@ article > :last-child { margin-bottom: 56px; }
   .site-header nav { gap: 14px; font-size: 14px; }
   .post-back { margin-top: 20px; }
   .post-head { margin-top: 14px; }
-  .post-head h1 { font-size: 28px; }
-  .post-head .subtitle { font-size: 17px; margin-bottom: 22px; }
-  h2 { font-size: 22px; }
+  .post-head h1 { font-size: 44px; }
+  .post-head .subtitle { font-size: 24px; margin-bottom: 22px; }
+  h2 { font-size: 31px; }
 
   /* post list: date moves under the summary so the title gets the full width */
   .post-list li { grid-template-columns: 3ch 1fr; }
