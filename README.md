@@ -11,10 +11,12 @@ figures/            interactive figures, one file each (custom HTML tags)
 assets/             images
   og/               share images for link previews (made with tools/make-og.sh)
 tools/              og-card.html + make-og.sh, which make those share images
-posts/
-  _template.html    copy this to start a post
-  embeddings.html   example post
+_template/          copy this folder to start a post
+embeddings/         example post, published at /blog/embeddings/
+posts/              redirects from the old /blog/posts/….html addresses
 ```
+
+Each post is a folder with an `index.html`, so its address is just its name.
 
 ## Run it locally
 
@@ -26,12 +28,12 @@ Then open <http://localhost:4321>.
 
 ## Write a post
 
-1. Copy `posts/_template.html` to `posts/my-post.html`.
+1. Copy the template folder: `cp -r _template my-post`. The post will be at `/blog/my-post/`.
 2. Change the `<title>`, `description`, date, heading and subtitle.
-3. In the link-preview lines at the top, replace `post-name` with the file's name and repeat the title and summary.
+3. In the link-preview lines at the top, replace `post-name` with the folder name and repeat the title and summary.
 4. Make its share image: `tools/make-og.sh my-post "Post title" "One-line subtitle"`.
-5. Write paragraphs in `<p>` tags. Images go in `assets/`.
-6. Add a line for it at the top of the list in `index.html`.
+5. Write paragraphs in `<p>` tags. Images go in `assets/`, or in the post's own folder (`<img src="plot.png">`).
+6. Add a line for it at the top of the list in `index.html`, linking to `my-post/`.
 
 **Tags:** give the post's `.post-head` and its `<li>` in `index.html` the same `data-tags="Federated learning, Security"`. They show as links, and the homepage gets a filter row built from them (`?tag=security`). Each thread has its own color in `style.css`; a new tag is gray until you add a line there.
 
