@@ -10,8 +10,9 @@ favicon.svg         the browser-tab icon
 figures/            interactive figures, one file each (custom HTML tags)
 assets/             images
   og/               share images for link previews (made with tools/make-og.sh)
-tools/              og-card.html + make-og.sh, which make those share images
-_template/          copy this folder to start a post
+tools/              new-post.sh (start a post), make-og.sh + og-card.html (share images)
+_template/          what new posts are made from
+AGENTS.md           guide that AI assistants read (CLAUDE.md points to it)
 embeddings/         example post, published at /blog/embeddings/
 ```
 
@@ -27,14 +28,15 @@ Then open <http://localhost:4321>.
 
 ## Write a post
 
-1. Copy the template folder: `cp -r _template my-post`. The post will be at `/blog/my-post/`.
-2. Change the `<title>`, `description`, date, heading and subtitle.
-3. In the link-preview lines at the top, replace `post-name` with the folder name and repeat the title and summary.
-4. Make its share image: `tools/make-og.sh my-post "Post title" "One-line subtitle"`.
-5. Write paragraphs in `<p>` tags. Images go in `assets/`, or in the post's own folder (`<img src="plot.png">`).
-6. Add a line for it at the top of the list in `index.html`, linking to `my-post/`.
+```bash
+tools/new-post.sh my-post "Post title" "One-line subtitle" "Federated learning, Security"
+```
 
-**Tags:** give the post's `.post-head` and its `<li>` in `index.html` the same `data-tags="Federated learning, Security"`. They show as links, and the homepage gets a filter row built from them (`?tag=security`). Each thread has its own color in `style.css`; a new tag is gray until you add a line there.
+This creates `my-post/index.html` (published at `/blog/my-post/`) with the title, subtitle, today's date and tags filled in, adds it to the top of the homepage list, and makes its share image. Then write inside `<article>`: the cheat sheet at the top of it lists every building block. Images go in the post's own folder (`<img src="plot.png">`).
+
+Writing with an AI assistant: open the repo in it and say what you want, e.g. "help me tighten the second section of my-post". It reads `AGENTS.md`, which tells it how the blog is built and that the words are yours.
+
+**Tags** show as links on the post and the homepage, which gets a filter row built from them (`?tag=security`). Each research thread has its own color in `style.css`; a new tag is gray until you add a line there. To change a post's tags later, edit `data-tags` in both the post and its `<li>` in `index.html`.
 
 **Revising a post later:** add the line `<span class="updated">· Updated <time datetime="…">…</time></span>` after the date (it's in the template, commented out), and the matching `article:modified_time` line in the head.
 
