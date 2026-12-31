@@ -13,6 +13,50 @@
 (() => {
   const article = document.querySelector("article");
 
+  /* ---------- 0. homepage title loop ----------
+     Four effects take turns on "Sudarshan's Blog", each drawn slowly, held, then erased:
+     a pen ring around "Blog" → a marker swipe behind it → the title erases and rewrites
+     itself → hand-drawn matrix brackets → repeat. Off when the reader prefers reduced motion. */
+  const title = document.querySelector(".blog-title");
+  if (title && title.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const $ = (s) => title.querySelector(s);
+    const ring = $(".t-ring path"), swipe = $(".t-swipe path"), lb = $(".t-lb path"), rb = $(".t-rb path");
+    const line1 = $(".title-l1"), word = $(".blog-word");
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const ease = "cubic-bezier(.45,.05,.35,1)";
+    const run = (el, frames, ms) => el.animate(frames, { duration: ms, easing: ease, fill: "forwards" }).finished;
+    const draw = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
+    const undraw = [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }];
+    const shown = "inset(-20% -5% -30% 0)", gone = "inset(-20% 100% -30% 0)";
+    const HOLD = 2600, GAP = 600;
+
+    (async () => {
+      await document.fonts.ready;
+      await wait(1400);
+      for (;;) {
+        // 1. pen ring: drawn around "Blog", then rewound along the same line
+        await run(ring, draw, 2000); await wait(HOLD);
+        await run(ring, undraw, 1300); await wait(GAP);
+        // 2. marker swipe: in from the left, out to the right
+        swipe.style.transformOrigin = "left center";
+        await run(swipe, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 1400); await wait(HOLD);
+        swipe.style.transformOrigin = "right center";
+        await run(swipe, [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], 1000); await wait(GAP);
+        // 3. the title unwrites right to left, then writes itself again
+        await run(word, [{ clipPath: shown }, { clipPath: gone }], 900);
+        await run(line1, [{ clipPath: shown }, { clipPath: gone }], 1200); await wait(500);
+        await run(line1, [{ clipPath: gone }, { clipPath: shown }], 2200);
+        await run(word, [{ clipPath: gone }, { clipPath: shown }], 1200);
+        // drop the clip once written, or it would cut off the ring and brackets around "Blog"
+        [line1, word].forEach((el) => el.getAnimations().forEach((an) => an.cancel()));
+        await wait(HOLD);
+        // 4. matrix brackets, left then right, rewound together
+        await run(lb, draw, 1000); await run(rb, draw, 1000); await wait(HOLD);
+        await Promise.all([run(lb, undraw, 1000), run(rb, undraw, 1000)]); await wait(GAP);
+      }
+    })();
+  }
+
   /* ---------- 1. tags ----------
      data-tags="Federated learning, Security" on a post's .post-head and on its <li> in
      index.html. They show as links; on the homepage, ?tag=security shows only those posts. */
