@@ -14,48 +14,37 @@ The words in a post are the author's. When asked to help with a post:
 
 ```
 index.html        homepage: the post list (newest first)
-<post-name>/      one folder per post; index.html is the post, images sit beside it
-_template/        what new posts are made from (don't publish it as a post)
+<post-name>/      one folder per post: post.md is the source, index.html is built from it, images sit beside it
+_template/        index.html (the page around every post) and post.md (the starter, with a Markdown cheat sheet)
 style.css         shared styles     site.js   shared behavior (footnotes, citations, contents, math, scroll steps)
 figures/          one JS file per interactive figure (a custom HTML element)
 assets/og/        share images for link previews
-tools/            new-post.sh (start a post), make-og.sh (share image)
+tools/            new-post.sh (start a post), md2post.py (post.md -> index.html), make-og.sh (share image)
+.claude/skills/   md-to-post: the convert-and-check routine for Claude
 ```
 
 Preview: `python3 -m http.server 4321`, then http://localhost:4321/<post-name>/.
 
-## Starting a post
+## Starting and converting a post
 
 ```bash
 tools/new-post.sh my-post "Title" "One-line subtitle" "Federated learning, Security"
+python3 tools/md2post.py build my-post      # after every edit to my-post/post.md
 ```
 
-This fills in the head, date, tags and share image, and adds the homepage entry. Don't hand-edit those parts afterwards unless the title, subtitle or tags change (then update the post's head, its `<li>` in index.html, and rerun `tools/make-og.sh`).
+The author writes in `my-post/post.md` (Markdown; the cheat sheet at its top lists what's supported: headings, math, footnotes `[^1]`, citations `[@key]`, notes, images, figure placeholders, `:::scroll` sections). The build fills the page, the homepage and README entries, and the share image from its front matter.
 
-## Writing inside `<article>`
-
-Use only these building blocks; `site.js` does the numbering and formatting.
-
-| Want | Write |
-|---|---|
-| Paragraph | `<p>…</p>` |
-| Section heading | `<h2>…</h2>` (shows in the contents box) |
-| Inline / display math | `$…$` / `$$…$$` on its own line (KaTeX, LaTeX syntax) |
-| Code or data | `<code>…</code>` |
-| Footnote | `…claim.<span class="footnote">Note text.</span>` right after the sentence |
-| Citation | `<a class="cite" href="#ref-key"></a>` plus `<li id="ref-key">` in `<section class="references">` |
-| Side note | `<div class="note"><p>…</p></div>` |
-| Image | `<figure class="fig" data-title="Caption"><img src="plot.png" alt="…"></figure>` |
-| Scroll-driven figure | copy the `<section class="scrolly">` from `embeddings/index.html` |
-
-Don't type footnote or citation numbers, add classes, or put inline styles in posts.
+- Change text in `post.md`, never in the built `index.html`; the next build overwrites it.
+- Read the `note:` lines the build prints and pass them on. Don't invent missing references.
+- `embeddings/` is older and hand-written HTML (no post.md); edit it directly if asked.
 
 ## Interactive figures
 
-- One file per figure in `figures/`, defining a custom element (see `figures/embedding-lookup.js`).
-- Its data goes in a `<script type="application/json">` inside the element, so readers can "view data".
-- In a scroll section, each `<p class="step" data-fig-step="x">` sets `step="x"` on the figure; style each state with `:host([step="x"])`.
-- Load it in the post's head: `<script src="../figures/name.js" defer></script>`.
+- A post asks for one with a ```` ```figure name ```` block in post.md, describing it in words. Until `figures/name.js` exists, the page shows a "Figure to build" box.
+- `figures/name.js` defines a custom element named exactly `name` (see `figures/embedding-lookup.js`).
+- Its data goes in `my-post/name.json`; the build embeds it so readers can "view data".
+- In a `:::scroll` section the paragraphs are steps 1, 2, 3…; the figure gets `step="1"` and so on. Style each with `:host([step="2"])`.
+- Rebuild the post after adding the figure; the build loads its script.
 - Check every step in the browser, on a wide screen and at phone width (375px).
 
 ## Don't, unless asked
