@@ -60,9 +60,18 @@ def inline(text, notes, cited):
         return f"\x00{len(keep) - 1}\x00"
 
     text = re.sub(r"`([^`]+)`", lambda m: stash(f"<code>{html.escape(m.group(1))}</code>"), text)
+    # \$ is a plain dollar sign. On its own in a <span>, the math renderer can't pair it with another $.
+    text = text.replace("\\$", stash('<span class="dollar">$</span>'))
     # math is left for KaTeX in the browser; only escape what would break the HTML
     text = re.sub(r"\$\$(.+?)\$\$", lambda m: stash("$$" + html.escape(m.group(1), quote=False) + "$$"), text)
-    text = re.sub(r"(?<![\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$", lambda m: stash("$" + html.escape(m.group(1), quote=False) + "$"), text)
+    def math(m):
+        if re.match(r"\d[\d,.]*\s", m.group(1)):
+            warn(f"'${m.group(1)}$' will show as math; for dollar amounts write \\$ (like \\$5)")
+        return stash("$" + html.escape(m.group(1), quote=False) + "$")
+    text = re.sub(r"(?<![\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$", math, text)
+    if "$" in text:
+        snippet = text[text.index("$"):][:30]
+        warn(f"a lone $ in '{snippet}…' can be read as math in the browser; for dollar amounts write \\$")
     text = re.sub(r"<[a-zA-Z/!][^>]*>", lambda m: stash(m.group(0)), text)   # raw HTML tags
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
