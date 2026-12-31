@@ -182,6 +182,9 @@ a.cite { font: 0.8em var(--mono); white-space: nowrap; }
 .backref { text-decoration: none; color: var(--muted); margin-left: 2px; }
 .references .venue { font-style: italic; }
 article > :last-child { margin-bottom: 56px; }
+.post-end { max-width: var(--prose); margin: 0; padding: 20px 0 48px; border-top: 1px solid var(--rule); font: 14px var(--mono); }
+.post-end a { text-decoration: none; color: var(--muted); }
+.post-end a:hover { color: var(--accent); }
 
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
