@@ -283,10 +283,17 @@ def entry_html(slug, meta, number, d):
             f'    </li>\n')
 
 
-def sync_listings(slug, meta, d):
+def sync_listings(slug, meta, d, draft=False):
     index = ROOT / "index.html"
     home = index.read_text()
     found = re.search(rf'    <li[^>]*>\n      <span class="num">#(\d+)</span>\n      <a href="{re.escape(slug)}/">.*?</li>\n', home, re.S)
+    if draft:                     # drafts stay off both lists
+        if found:
+            index.write_text(home.replace(found.group(0), ""))
+        readme = ROOT / "README.md"
+        text = readme.read_text()
+        readme.write_text(re.sub(rf"^- \[.*\]\({re.escape(SITE)}/{re.escape(slug)}/\).*\n", "", text, flags=re.M))
+        return
     if found:
         home = home.replace(found.group(0), entry_html(slug, meta, found.group(1), d))
     else:
@@ -320,11 +327,14 @@ def build(slug):
     except ValueError:
         sys.exit("dates must look like 2027-01-31")
     meta["tags"] = ", ".join(t.strip() for t in meta.get("tags", "").split(",") if t.strip())
+    draft = meta.get("draft", "").lower() in ("true", "yes")
     article, figures = convert(body, slug)
 
     page = (ROOT / "_template" / "index.html").read_text()
-    page = "\n".join(l for l in page.split("\n") if "TEMPLATE-ONLY" not in l)
+    # a draft keeps the noindex line (search engines skip it) and gets a "Draft" label
+    page = "\n".join(l for l in page.split("\n") if "TEMPLATE-ONLY" not in l or (draft and "noindex" in l))
     fill = {
+        "{{DRAFT}}": '<p class="draft-label">Draft · not listed on the blog yet</p>\n    ' if draft else "",
         "{{SLUG}}": slug,
         "{{TITLE}}": html.escape(meta["title"]),
         "{{SUBTITLE}}": html.escape(meta["subtitle"]),
@@ -342,11 +352,11 @@ def build(slug):
     if left:
         sys.exit(f"_template/index.html has unknown placeholders: {left}")
     (ROOT / slug / "index.html").write_text(page)
-    sync_listings(slug, meta, d)
+    sync_listings(slug, meta, d, draft)
     og = subprocess.run([str(ROOT / "tools" / "make-og.sh"), slug, meta["title"], meta["subtitle"]], cwd=ROOT, capture_output=True, text=True)
     if og.returncode:
         warn("share image not made: " + (og.stderr.strip() or "make-og.sh failed"))
-    print(f"built {slug}/index.html")
+    print(f"built {slug}/index.html" + (" (draft: not listed; remove 'draft: true' to publish)" if draft else ""))
     for w in warnings:
         print("  note:", w)
 

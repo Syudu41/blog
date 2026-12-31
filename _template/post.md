@@ -3,6 +3,7 @@ title: {{TITLE}}
 subtitle: {{SUBTITLE}}
 tags: {{TAGS}}
 date: {{DATE}}
+draft: true
 ---
 
 <!--
@@ -35,6 +36,8 @@ Write the post below in Markdown, then convert it: ask Claude to "convert this p
   Second paragraph (step 2).
   :::
 
+draft: true keeps the post off the homepage and README while you write; you can still
+preview it. Delete that line (and set date: to the publish day) when it's ready.
 When revising later, add  updated: YYYY-MM-DD  to the front matter.
 -->
 

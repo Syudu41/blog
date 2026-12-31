@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"> <!-- TEMPLATE-ONLY: removed in real posts -->
+<meta name="robots" content="noindex"> <!-- TEMPLATE-ONLY: kept only while a post is a draft -->
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>{{TITLE}} · Sudarshan Balaji</title>
 <meta name="description" content="{{SUBTITLE}}">
@@ -42,6 +42,7 @@
 <main class="wrap">
   <p class="post-back"><a href="../">← All writing</a></p>
   <div class="post-head" data-tags="{{TAGS}}">
+    {{DRAFT}}
     <time datetime="{{DATE}}">{{DATE_LONG}}</time>{{UPDATED}}
     <h1>{{TITLE}}</h1>
     <p class="subtitle">{{SUBTITLE}}</p>
