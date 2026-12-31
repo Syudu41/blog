@@ -73,6 +73,15 @@
     });
     return box;
   };
+  // post title: wrap its text so style.css can draw the marker highlight behind it
+  const postTitle = document.querySelector(".post-head h1");
+  if (postTitle && !postTitle.querySelector(".mark")) {
+    const mark = document.createElement("span");
+    mark.className = "mark";
+    mark.append(...postTitle.childNodes);
+    postTitle.append(mark);
+  }
+
   const head = document.querySelector(".post-head[data-tags]");
   if (head) head.querySelector("time").after(tagLinks(tagsOf(head), "../"));
 
