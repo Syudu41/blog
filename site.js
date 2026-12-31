@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Shared behavior for every page. Posts don't need their own scripts.
+
+   2. Figure captions      <figure class="fig" data-title="…">  (+ "view data" if it has JSON)
+   3. Footnotes            <span class="footnote">Note text.</span>  → numbered, listed under "Notes"
+   4. Citations            <a class="cite" href="#ref-id"></a>       → [n], from the References list
+      Cite this post       BibTeX block at the end, from the page's author, address, title and date
+   5. Math                 $inline$ and $$display$$, rendered in the LaTeX font (KaTeX).
+                           Posts with math load KaTeX in <head>, so it renders before you see the page.
+   6. Scroll-driven steps  <section class="scrolly"> … <p class="step" data-fig-step="…">
+   7. Hover links          <span data-hover="focus=x">
+   ========================================================================== */
+(() => {
+  const article = document.querySelector("article");
+
+  /* ---------- 2. figure captions: title + "view data" ---------- */
+  document.querySelectorAll("figure.fig").forEach((fig) => {
+    const json = fig.querySelector('script[type="application/json"]');
+    if (!fig.dataset.title && !json) return;
+    const cap = document.createElement("figcaption");
+    cap.textContent = fig.dataset.title || "";
+    if (json) {
+      const pre = document.createElement("pre");
+      pre.className = "fig-data";
+      pre.textContent = JSON.stringify(JSON.parse(json.textContent), null, 2);
+      fig.append(pre);
+      const btn = document.createElement("button");
+      btn.textContent = "view data";
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        const on = fig.classList.toggle("show-data");
+        btn.setAttribute("aria-pressed", String(on));
+        btn.textContent = on ? "view figure" : "view data";
+      });
+      const links = document.createElement("span");
+      links.className = "fig-links";
+      links.append(btn);
+      cap.append(links);
+    }
+    fig.append(cap);
+  });
+
+  /* ---------- 3. footnotes ----------
+     Write the note where it belongs: …a claim.<span class="footnote">The note.</span>
+     It becomes a superscript number; the text moves to a "Notes" list at the end
+     (placed just before References if there is one). Hovering the number shows it. */
+  const notes = article ? [...article.querySelectorAll(".footnote")] : [];
+  if (notes.length) {
+    const section = document.createElement("section");
+    section.className = "notes";
+    section.innerHTML = "<h2>Notes</h2><ol></ol>";
+    const list = section.querySelector("ol");
+    notes.forEach((note, i) => {
+      const n = i + 1;
+      const li = document.createElement("li");
+      li.id = `fn-${n}`;
+      li.innerHTML = `${note.innerHTML} <a class="backref" href="#fnref-${n}" aria-label="Back to text">↩</a>`;
+      list.append(li);
+
+      const sup = document.createElement("sup");
+      sup.className = "fn-ref";
+      sup.innerHTML = `<a id="fnref-${n}" href="#fn-${n}" aria-describedby="fn-${n}">${n}</a><span class="fn-pop" role="tooltip">${note.innerHTML}</span>`;
+      note.replaceWith(sup);
+    });
+    const refs = article.querySelector(".references");
+    refs ? refs.before(section) : article.append(section);
+  }
+
+  /* ---------- 4. citations ----------
+     References are an ordered list: <section class="references"><ol><li id="ref-x">…</li></ol></section>
+     In the text, <a class="cite" href="#ref-x"></a> becomes [n], numbered by the list order. */
+  const refItems = article ? [...article.querySelectorAll(".references li[id]")] : [];
+  const refNum = new Map(refItems.map((li, i) => [li.id, i + 1]));
+  document.querySelectorAll("a.cite").forEach((a) => {
+    const id = a.getAttribute("href").slice(1);
+    const li = document.getElementById(id);
+    if (!refNum.has(id)) { a.textContent = "[?]"; return; }
+    a.textContent = `[${refNum.get(id)}]`;
+    const pop = document.createElement("span");
+    pop.className = "cite-pop";
+    pop.setAttribute("role", "tooltip");
+    pop.innerHTML = li.innerHTML;
+    const wrap = document.createElement("span");
+    wrap.className = "cite-wrap";
+    a.replaceWith(wrap);
+    wrap.append(a, pop);
+  });
+
+  /* ---------- cite this post ----------
+     Built from the page itself: <meta name="author">, <link rel="canonical">, the <h1>
+     and the first <time> in .post-head. Added at the very end of the post.
+     Add data-cite="off" to <article> to leave it out. */
+  const author = document.querySelector('meta[name="author"]')?.content.trim();
+  const canon = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
+  const h1 = document.querySelector(".post-head h1");
+  const published = document.querySelector(".post-head > time")?.getAttribute("datetime");
+  if (article && article.dataset.cite !== "off" && author && canon && h1 && published) {
+    const [year, month] = published.split("-");
+    const names = author.split(/\s+/);
+    const last = names.pop();
+    const first = names.join(" ");
+    const title = h1.textContent.trim();
+    const slug = canon.split("/").pop().replace(/\.html$/, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const bib = [
+      `@misc{${last.toLowerCase()}${year}${slug},`,
+      `  author = {${last}, ${first}},`,
+      `  title  = {${title}},`,
+      `  year   = {${year}},`,
+      `  month  = ${months[Number(month) - 1]},`,
+      `  url    = {${canon}},`,
+      `  note   = {Blog post}`,
+      `}`,
+    ].join("\n");
+    const initials = first.split(/\s+/).map((w) => w[0] + ".").join(" ");
+
+    const section = document.createElement("section");
+    section.className = "cite-this";
+    section.innerHTML = '<h2>Cite this post</h2><p class="cite-plain"></p><div class="bib"><pre></pre><button type="button">copy</button></div>';
+    const plain = section.querySelector(".cite-plain");
+    const em = document.createElement("i");
+    em.textContent = title;
+    plain.append(`${last}, ${initials} (${year}). `, em, `. ${canon}`);
+    section.querySelector("pre").textContent = bib;
+    const btn = section.querySelector("button");
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(bib); btn.textContent = "copied"; }
+      catch { getSelection().selectAllChildren(section.querySelector("pre")); btn.textContent = "press ⌘/Ctrl+C"; }
+      setTimeout(() => { btn.textContent = "copy"; }, 2000);
+    });
+    article.append(section);
+  }
+
+  /* ---------- table of contents ----------
+     Built from the post's <h2> headings (including Notes and References).
+     Sits in the right margin beside the first paragraph; above it on narrow screens.
+     Add data-toc="off" to <article> to turn it off for a post. */
+  const heads = article && article.dataset.toc !== "off"
+    ? [...article.querySelectorAll(":scope > h2, :scope > section > h2")] : [];
+  if (heads.length >= 2) {
+    const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const toc = document.createElement("nav");
+    toc.className = "toc";
+    toc.setAttribute("aria-label", "Contents");
+    toc.innerHTML = '<div class="toc-label">Contents</div><ol></ol>';
+    heads.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
+      toc.querySelector("ol").append(li);
+    });
+    article.prepend(toc);
+  }
+
+  /* ---------- 5. math ----------
+     The post's <head> loads KaTeX (see the template) before this file, so math is
+     rendered right away. If a page forgot to, KaTeX is fetched here as a fallback. */
+  const KATEX = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/";
+  const renderMath = () => renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false },
+    ],
+    throwOnError: false,
+  });
+  if (window.renderMathInElement) {
+    renderMath();
+  } else if (/\$|\\\(|\\\[/.test(document.body.textContent)) {
+    const load = (src) => new Promise((ok, fail) => {
+      const el = document.createElement("script");
+      el.src = src; el.onload = ok; el.onerror = fail;
+      document.head.append(el);
+    });
+    if (!document.querySelector('link[href*="katex"]')) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = KATEX + "katex.min.css";
+      document.head.append(css);
+    }
+    load(KATEX + "katex.min.js").then(() => load(KATEX + "contrib/auto-render.min.js")).then(renderMath).catch(() => {});
+  }
+
+  /* ---------- 6. scroll-driven steps ----------
+     Each paragraph with class "step" carries data-fig-* attributes. While it is
+     the paragraph being read, they are copied onto the pinned figure:
+       data-fig-step="lookup"      → figure gets step="lookup"
+       data-fig-highlight="@pick"  → value taken from the control with id="pick"
+     Attributes a step doesn't mention are removed from the figure. */
+  const toAttr = (key) => key.slice(3).replace(/[A-Z]/g, (c, i) => (i ? "-" : "") + c.toLowerCase());
+  const sections = [...document.querySelectorAll(".scrolly")].map((sec) => {
+    const target = sec.querySelector(".pin figure.fig > :first-child");
+    const steps = [...sec.querySelectorAll(".step")];
+    const keys = new Set();
+    steps.forEach((s) => Object.keys(s.dataset).forEach((k) => { if (/^fig[A-Z]/.test(k)) keys.add(k); }));
+    const state = { story: sec.querySelector(".story"), target, steps, keys, current: null };
+
+    // <select data-options-from="vocab" data-default="France"> is filled from the figure's data.
+    const data = target?.querySelector('script[type="application/json"]');
+    sec.querySelectorAll("select[data-options-from]").forEach((sel) => {
+      if (!data) return;
+      const list = JSON.parse(data.textContent)[sel.dataset.optionsFrom] || [];
+      list.forEach((v) => sel.add(new Option(v, v, false, v === sel.dataset.default)));
+    });
+    sec.querySelectorAll(".step select, .step input").forEach((el) =>
+      el.addEventListener("input", () => apply(state)));
+
+    // 7. hover: <span data-hover="focus=x"> sets focus="x" on the figure while hovered.
+    sec.querySelectorAll("[data-hover]").forEach((el) => {
+      const [name, value] = el.dataset.hover.split("=");
+      el.addEventListener("mouseenter", () => target?.setAttribute(name, value));
+      el.addEventListener("mouseleave", () => target?.removeAttribute(name));
+    });
+    return state;
+  });
+
+  function apply(s) {
+    if (!s.current || !s.target) return;
+    s.steps.forEach((p) => p.classList.toggle("active", p === s.current));
+    s.keys.forEach((k) => {
+      let v = s.current.dataset[k];
+      const name = toAttr(k);
+      if (v === undefined) return s.target.removeAttribute(name);
+      if (v.startsWith("@")) v = document.getElementById(v.slice(1))?.value ?? "";
+      s.target.setAttribute(name, v);
+    });
+  }
+
+  // The step being read is the last one whose top has passed a reading line 55% down
+  // the window. The text after the section gives the last steps room to reach that line,
+  // so no empty space is needed; if the page can't scroll any further, the last step wins.
+  function onScroll() {
+    const line = innerHeight * 0.55;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    sections.forEach((s) => {
+      let best = s.steps[0];
+      s.steps.forEach((p) => { if (p.getBoundingClientRect().top <= line) best = p; });
+      if (atEnd && s.story.getBoundingClientRect().bottom <= innerHeight) best = s.steps[s.steps.length - 1];
+      if (best !== s.current) { s.current = best; apply(s); }
+    });
+  }
+  if (sections.length) {
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    onScroll();
+  }
+})();

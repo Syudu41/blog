@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The share image shown when a post is linked on Slack, X, LinkedIn, etc.
+     tools/make-og.sh opens this page at 1200×630 and saves a screenshot.
+     Text comes from the address: og-card.html?title=…&subtitle=… -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box;
+    background: #F7F8FA; color: #1B1D22; padding: 72px 80px;
+    display: grid; grid-template-columns: 1fr 260px; column-gap: 72px; align-items: center;
+  }
+  .name { font: 300 30px/1 "Roboto", sans-serif; position: absolute; top: 72px; left: 80px; }
+  .name b { font-weight: 700; }
+  h1 { font: 600 68px/1.08 "Fraunces", Georgia, serif; letter-spacing: -0.015em; margin: 40px 0 22px; }
+  p { font: 400 30px/1.35 "Roboto", sans-serif; color: #666B75; margin: 0; }
+  svg { width: 260px; height: auto; display: block; }
+  .rule { position: absolute; left: 80px; right: 80px; bottom: 56px; height: 6px; background: #B83D0B; width: 120px; }
+</style>
+</head>
+<body>
+  <div class="name"><b>Sudarshan</b> Balaji</div>
+  <div><h1 id="t"></h1><p id="s"></p></div>
+  <!-- the favicon's matrix, larger -->
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M9 4H6v24h3" fill="none" stroke="#1B1D22" stroke-width="1.6" stroke-linecap="square"/>
+    <path d="M23 4h3v24h-3" fill="none" stroke="#1B1D22" stroke-width="1.6" stroke-linecap="square"/>
+    <rect x="10" y="6.5" width="12" height="2.4" rx="1.2" fill="#1B1D22" opacity=".3"/>
+    <rect x="10" y="11" width="12" height="2.4" rx="1.2" fill="#1B1D22" opacity=".3"/>
+    <rect x="9" y="15.5" width="14" height="2.4" rx="1.2" fill="#B83D0B"/>
+    <rect x="10" y="20" width="12" height="2.4" rx="1.2" fill="#1B1D22" opacity=".3"/>
+    <rect x="10" y="24.5" width="12" height="2.4" rx="1.2" fill="#1B1D22" opacity=".3"/>
+  </svg>
+  <div class="rule"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById("t").textContent = q.get("title") || "Post title";
+  document.getElementById("s").textContent = q.get("subtitle") || "";
+</script>
+</body>
+</html>

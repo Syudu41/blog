@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Shared styles for every page. Change colors and fonts here only.
+   ========================================================================== */
+
+:root {
+  --bg: #F7F8FA;
+  --ink: #1B1D22;
+  --muted: #666B75;
+  --rule: #E3E5EA;
+  --accent: #B83D0B;        /* 5.3:1 on the background, passes for small text */
+  --accent-soft: #FCE7DD;
+  --code-bg: #ECEEF2;
+  --note-bg: #EFF1F4;
+
+  --display: "Fraunces", Georgia, serif;                    /* post title + section headings */
+  --sans: "Roboto", "Helvetica Neue", Arial, sans-serif;     /* name + subtitle */
+  --serif: "Lora", Georgia, serif;                           /* running text, also inside figures */
+  --fig-text: var(--serif);
+  --mono: "Red Hat Mono", Menlo, monospace;                  /* dates, code, data */
+
+  --page: 640px;      /* homepage width; posts widen this */
+  --prose: 620px;     /* max width of a line of body text */
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.65 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+body.post { --page: 960px; }
+
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 16px; }
+
+/* ---------- header ---------- */
+.site-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; padding-top: 40px; padding-bottom: 8px;
+}
+/* name styled like the personal website: Roboto, bold first name, light last name */
+.site-header .name { text-decoration: none; font: 300 20px/1.2 var(--sans); white-space: nowrap; }
+.site-header .name b { font-weight: 700; }
+.site-header nav { display: flex; align-items: baseline; gap: 18px; font-size: 15px; color: var(--muted); }
+.site-header nav a { text-decoration: none; white-space: nowrap; }
+
+/* ---------- homepage ---------- */
+.index h1 {
+  font: 600 24px/1.2 var(--display); letter-spacing: -0.01em;
+  margin: 44px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+}
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { display: grid; grid-template-columns: 3ch 1fr auto; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.post-list .num, .post-list time { font: 13px/1.9 var(--mono); color: var(--muted); }
+.post-list a { text-decoration: none; }
+.post-list .summary { grid-column: 2; font-size: 15px; color: var(--muted); line-height: 1.5; }
+
+.site-footer { margin-top: 48px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
+
+/* ---------- post ---------- */
+.post-head { margin-top: 36px; }
+.post-head time, .post-head .updated { font: 13px var(--mono); color: var(--muted); letter-spacing: 0.02em; }
+.post-head .updated { margin-left: 4px; }
+.post-head h1 {
+  font: 600 34px/1.15 var(--display); letter-spacing: -0.015em;
+  margin: 8px 0 10px; max-width: var(--prose);
+}
+.post-head .subtitle {
+  font: 400 19px/1.45 var(--sans); color: var(--muted);
+  margin: 0 0 28px; max-width: var(--prose);
+}
+
+article > p, article > h2, article > h3, article > ul, article > ol,
+article > pre, article > .note, article > blockquote { max-width: var(--prose); }
+article > figure.fig { max-width: var(--prose); margin: 32px 0; }
+
+/* section headings: bold Fraunces, between the title and the body in size */
+h2 { font: 600 25px/1.25 var(--display); letter-spacing: -0.01em; margin: 44px 0 14px; }
+h3 { font: 600 20px/1.3 var(--display); margin: 32px 0 8px; }
+p { margin: 0 0 1.1em; }
+
+code { font: 0.82em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+pre { font: 13.5px/1.6 var(--mono); background: var(--code-bg); padding: 14px 16px; border-radius: 4px; overflow-x: auto; }
+pre code { background: none; padding: 0; font-size: inherit; }
+
+.note { background: var(--note-bg); border-left: 2px solid var(--accent); padding: 12px 16px; margin: 0 0 1.2em; font-size: 16px; }
+.note > :last-child { margin-bottom: 0; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* inline controls inside prose */
+select { font: 0.82em var(--mono); color: var(--accent); background: var(--code-bg); border: 0; border-radius: 3px; padding: 1px 4px; }
+[data-hover] { border-bottom: 1.5px dotted var(--muted); cursor: help; white-space: nowrap; }
+p code { white-space: nowrap; }
+
+/* ---------- figures ---------- */
+figure.fig { margin: 0; }
+figure.fig figcaption {
+  margin-top: 12px; font-family: var(--fig-text); font-size: 15px; color: var(--muted); line-height: 1.5; text-align: center;
+}
+.fig-links { display: inline-flex; gap: 12px; margin-left: 10px; font: 12.5px var(--mono); }
+.fig-links button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.fig-links button:hover { color: var(--accent); }
+.fig-links button[aria-pressed="true"] { color: var(--accent); }
+.fig-data { display: none; max-height: 60vh; overflow: auto; text-align: left; margin: 0; }
+figure.fig.show-data > :not(figcaption):not(.fig-data) { display: none; }
+figure.fig.show-data > .fig-data { display: block; }
+
+/* ---------- scroll-driven sections (text left, figure pinned right) ---------- */
+.scrolly {
+  display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 48px; margin: 8px 0 0;
+}
+.scrolly .story { padding: 0 0 64px; }   /* ordinary section spacing; keeps the figure on screen for the last step */
+.scrolly .story > :last-child { margin-bottom: 0; }
+.scrolly .step { opacity: 0.5; transition: opacity 0.35s; }   /* 3.25:1, dimmed but readable */
+.scrolly .step.active,
+.scrolly .step:has(.fn-ref:hover, .cite-wrap:hover, .fn-ref:focus-within, .cite-wrap:focus-within) { opacity: 1; }
+.scrolly .pin {
+  /* starts level with the first paragraph, then stays roughly centered while you read */
+  position: sticky; top: max(24px, calc(50vh - 290px)); align-self: start;
+  display: flex; justify-content: center; overflow: hidden; padding-top: 4px;
+}
+
+/* ---------- table of contents (right margin, beside the first paragraph) ---------- */
+article { position: relative; }
+.toc { font-size: 14.5px; line-height: 1.45; margin: 0 0 24px; }
+.toc-label { font: 12px var(--mono); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 1px solid var(--rule); }
+.toc li { margin: 0 0 6px; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+@media (min-width: 1000px) {
+  .toc { position: absolute; top: 4px; left: calc(var(--prose) + 56px); width: 230px; margin: 0; }
+}
+@media (max-width: 999px) {
+  .toc { max-width: var(--prose); padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+}
+
+/* ---------- math (KaTeX, Computer Modern) ---------- */
+.katex { font-size: 1.08em; }
+.katex-display { margin: 1em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+article > .katex-display, article > p > .katex-display { max-width: var(--prose); }
+
+/* ---------- footnotes + citations ---------- */
+.fn-ref, .cite-wrap { position: relative; }
+.fn-ref { font: 600 0.68em var(--mono); line-height: 0; margin-left: 1px; }
+.fn-ref > a, a.cite { color: var(--accent); text-decoration: none; }
+a.cite { font: 0.8em var(--mono); white-space: nowrap; }
+.fn-pop, .cite-pop {
+  display: none; position: absolute; z-index: 10; left: -12px; bottom: calc(100% + 8px);
+  width: max-content; max-width: min(320px, 80vw);
+  background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); padding: 10px 12px;
+  font: 400 14px/1.5 var(--serif); text-align: left; white-space: normal;
+}
+.fn-ref:hover .fn-pop, .fn-ref:focus-within .fn-pop,
+.cite-wrap:hover .cite-pop, .cite-wrap:focus-within .cite-pop { display: block; }
+
+.notes, .references, .cite-this {
+  max-width: var(--prose); margin-top: 40px; padding-top: 4px; border-top: 1px solid var(--rule);
+  font-size: 15.5px; line-height: 1.55;
+}
+.notes h2, .references h2, .cite-this h2 { font-size: 19px; margin: 16px 0 10px; }
+.cite-this .cite-plain { margin: 0 0 12px; overflow-wrap: anywhere; }
+.cite-this .bib { position: relative; }
+.cite-this pre { margin: 0; font-size: 12.5px; padding-right: 72px; }
+.cite-this button {
+  position: absolute; top: 10px; right: 12px; font: 12.5px var(--mono); color: var(--muted);
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px;
+}
+.cite-this button:hover { color: var(--accent); }
+.notes ol, .references ol { padding-left: 2.2em; margin: 0; }
+.notes li, .references li { margin-bottom: 0.6em; padding-left: 0.2em; }
+.notes li::marker, .references li::marker { font: 13px var(--mono); color: var(--muted); }
+.references ol { list-style: none; counter-reset: ref; }
+.references li { counter-increment: ref; position: relative; }
+.references li::before { content: "[" counter(ref) "]"; position: absolute; left: -2.6em; font: 13px/1.9 var(--mono); color: var(--muted); }
+.notes li:target, .references li:target { background: var(--accent-soft); border-radius: 3px; }
+.backref { text-decoration: none; color: var(--muted); margin-left: 2px; }
+.references .venue { font-style: italic; }
+article > :last-child { margin-bottom: 56px; }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .site-header { padding-top: 24px; gap: 12px; }
+  .site-header nav { gap: 14px; font-size: 14px; }
+  .post-head { margin-top: 24px; }
+  .post-head h1 { font-size: 28px; }
+  .post-head .subtitle { font-size: 17px; margin-bottom: 22px; }
+  h2 { font-size: 22px; }
+
+  /* post list: date moves under the summary so the title gets the full width */
+  .post-list li { grid-template-columns: 3ch 1fr; }
+  .post-list time { grid-column: 2; grid-row: 3; line-height: 1.6; }
+
+  .scrolly { grid-template-columns: 1fr; gap: 0; }
+  .scrolly .pin {
+    order: -1; top: 0; z-index: 1; padding: 10px 0;
+    background: var(--bg); border-bottom: 1px solid var(--rule); overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .scrolly .pin figure.fig { zoom: 0.62; margin: 0 auto; }
+  .scrolly .pin figure.fig figcaption { font-size: 17px; margin-top: 8px; }
+  .scrolly .pin .fig-links { font-size: 16px; }
+  .scrolly .story { padding-top: 16px; }
+  .fn-pop, .cite-pop { display: none !important; }
+  .fig-links { display: flex; justify-content: center; margin: 4px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

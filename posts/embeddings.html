@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>How a token becomes a vector · Sudarshan Balaji</title>
+<meta name="description" content="The embedding lookup, one row at a time.">
+<meta name="author" content="Sudarshan Balaji">
+<link rel="canonical" href="https://syudu41.github.io/blog/posts/embeddings.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sudarshan Balaji">
+<meta property="og:title" content="How a token becomes a vector">
+<meta property="og:description" content="The embedding lookup, one row at a time.">
+<meta property="og:url" content="https://syudu41.github.io/blog/posts/embeddings.html">
+<meta property="og:image" content="https://syudu41.github.io/blog/assets/og/embeddings.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Fraunces:opsz,wght@9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Red+Hat+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" defer></script>
+<script src="../site.js" defer></script>
+<script src="../figures/embedding-lookup.js" defer></script>
+</head>
+<body class="post">
+
+<header class="site-header wrap">
+  <a class="name" href="../"><b>Sudarshan</b> Balaji</a>
+  <nav>
+    <a href="https://syudu41.github.io/home/">About</a>
+    <a href="https://github.com/syudu41">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="post-head">
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <h1>How a token becomes a vector</h1>
+    <p class="subtitle">The embedding lookup, one row at a time.</p>
+  </div>
+
+  <article>
+    <p>A language model can't read the word <code>France</code>. Before anything else happens, every token has to become a list of numbers. Learning those numbers so that related words land near each other goes back at least to word2vec <a class="cite" href="#ref-mikolov2013"></a>, and transformers still start the same way <a class="cite" href="#ref-vaswani2017"></a>.</p>
+
+    <div class="note"><p>All numbers in the figure are made up so the example stays small.</p></div>
+
+    <h2>Representing language with numbers</h2>
+
+    <section class="scrolly">
+      <div class="story">
+        <p class="step" data-fig-step="table">Every token in the vocabulary gets its own row in an <b>embedding matrix</b>, $W_E$. Twelve tokens means twelve rows.</p>
+        <p class="step" data-fig-step="table">Each row has three numbers, so the embedding dimension, $d$, is 3.<span class="footnote">Real models use far more. The smallest GPT-2 uses 768.</span> Training nudges these numbers so related tokens end up close together.</p>
+        <p class="step" data-fig-step="lookup">Our sentence becomes the token IDs $t$ = <code>[0, 1, 2, 3, 5]</code>. Picking those rows out of $W_E$ gives a <span data-hover="focus=x">5 × 3</span> matrix, $x$.</p>
+        <p class="step" data-fig-step="lookup" data-fig-highlight="@pick">Pick a token: <select id="pick" data-options-from="vocab" data-default="France"></select>. Its ID, its row in $W_E$, and its row in $x$ all light up together.</p>
+        <p class="step" data-fig-step="lookup" data-fig-highlight="@pick">Tokens like <code>Paris</code> are in the vocabulary but not in our sentence, so they only light up in $W_E$.</p>
+      </div>
+
+      <div class="pin">
+        <figure class="fig" data-title="Looking up embeddings for “The capital of France is”">
+          <embedding-lookup step="table">
+            <script type="application/json">
+            {
+              "vocab":    ["The","capital","of","France","Germany","is","Paris","Berlin","Rome","London",".","END"],
+              "sentence": ["The","capital","of","France","is"],
+              "weights": [
+                [-0.14, 0.25, 0.10], [-0.21, 0.61, 0.72], [0.05,-0.13, 0.30], [0.81, 0.32,-0.42],
+                [ 0.77, 0.38,-0.39], [ 0.12, 0.04,-0.20], [0.84, 0.26,-0.42], [0.74, 0.44,-0.42],
+                [ 0.64, 0.62,-0.24], [ 0.52, 0.51,-0.19], [0.11,-0.24, 0.64], [0.23,-0.32, 0.71]
+              ]
+            }
+            </script>
+          </embedding-lookup>
+        </figure>
+      </div>
+    </section>
+
+    <p>Written out, the whole step is one indexing operation:</p>
+
+    $$x = W_E[t] \in \mathbb{R}^{n \times d}, \qquad n = 5,\; d = 3$$
+
+    <p>That matrix is what the rest of the model works on. Nothing about the sentence's meaning is in it yet; each row only knows its own token.<span class="footnote">Position information is added separately, for example with the sinusoidal encodings in <a class="cite" href="#ref-vaswani2017"></a>.</span></p>
+
+    <section class="references">
+      <h2>References</h2>
+      <ol>
+        <li id="ref-mikolov2013">T. Mikolov, K. Chen, G. Corrado, J. Dean. Efficient Estimation of Word Representations in Vector Space. <span class="venue">arXiv:1301.3781</span>, 2013.</li>
+        <li id="ref-vaswani2017">A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, I. Polosukhin. Attention Is All You Need. <span class="venue">NeurIPS</span>, 2017.</li>
+      </ol>
+    </section>
+  </article>
+</main>
+
+</body>
+</html>
