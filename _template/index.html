@@ -1,39 +1,36 @@
 <!doctype html>
+<!-- Start a post with:  tools/new-post.sh my-post "Title" "Subtitle" "Tag, Tag"
+     It copies this folder to my-post/ and fills every {{…}} below. Then write inside <article>. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"> <!-- TEMPLATE-ONLY: removed in real posts -->
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<!-- 1. Change the title and description. -->
-<title>Post title · Sudarshan Balaji</title>
-<meta name="description" content="One-line summary of the post.">
-<!-- 2. Link previews. Replace post-name with this post's folder name,
-        repeat the title and summary, and make the share image with tools/make-og.sh.
-        Add article:modified_time only when you revise a post. -->
+<title>{{TITLE}} · Sudarshan Balaji</title>
+<meta name="description" content="{{SUBTITLE}}">
 <meta name="author" content="Sudarshan Balaji">
-<link rel="canonical" href="https://syudu41.github.io/blog/post-name/">
+<link rel="canonical" href="https://syudu41.github.io/blog/{{SLUG}}/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sudarshan Balaji">
-<meta property="og:title" content="Post title">
-<meta property="og:description" content="One-line summary of the post.">
-<meta property="og:url" content="https://syudu41.github.io/blog/post-name/">
-<meta property="og:image" content="https://syudu41.github.io/blog/assets/og/post-name.png">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{SUBTITLE}}">
+<meta property="og:url" content="https://syudu41.github.io/blog/{{SLUG}}/">
+<meta property="og:image" content="https://syudu41.github.io/blog/assets/og/{{SLUG}}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="article:published_time" content="2027-01-01">
-<!-- <meta property="article:modified_time" content="2027-02-01"> -->
+<meta property="article:published_time" content="{{DATE}}">
+<!-- When you revise the post later: <meta property="article:modified_time" content="YYYY-MM-DD"> -->
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Red+Hat+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../style.css">
-<!-- Math: keep these three lines on posts that use $...$; delete them otherwise. -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" defer></script>
 <script src="../site.js" defer></script>
-<!-- 3. Load each figure this post uses. -->
-<!-- <script src="../figures/embedding-lookup.js" defer></script> -->
+<!-- Figures this post uses, one line each: <script src="../figures/embedding-lookup.js" defer></script> -->
 </head>
 <body class="post">
 
@@ -47,59 +44,42 @@
 
 <main class="wrap">
   <p class="post-back"><a href="../">← All writing</a></p>
-  <!-- data-tags: the same comma-separated tags as this post's line in index.html -->
-  <div class="post-head" data-tags="Federated learning">
-    <time datetime="2027-01-01">January 1, 2027</time>
-    <!-- When you revise a post, add the date it changed: -->
-    <!-- <span class="updated">· Updated <time datetime="2027-02-01">February 1, 2027</time></span> -->
-    <!-- The title gets the yellow marker highlight automatically (site.js + style.css). -->
-    <h1>Post title</h1>
-    <p class="subtitle">One-line subtitle.</p>
+  <div class="post-head" data-tags="{{TAGS}}">
+    <time datetime="{{DATE}}">{{DATE_LONG}}</time>
+    <!-- When you revise the post later: <span class="updated">· Updated <time datetime="YYYY-MM-DD">Month D, YYYY</time></span> -->
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
   </div>
 
   <article>
-    <p>Ordinary paragraphs go straight in <code>&lt;p&gt;</code> tags. Math works inline, like $W_E$, and a citation looks like this <a class="cite" href="#ref-example"></a>.<span class="footnote">Footnotes are written right where they belong. They get numbered and listed under Notes automatically.</span></p>
+<!-- ================= WRITE BELOW =================
+  Paragraph         <p>Text.</p>
+  Section heading   <h2>Heading</h2>            (listed in the contents box on its own)
+  Inline math       $w_{t+1}$                     Display math, on its own line: $$ … $$
+  Code or data      <code>[0, 1, 2]</code>
+  Footnote          …a claim.<span class="footnote">The note.</span>
+  Citation          <a class="cite" href="#ref-key"></a>   + a matching <li id="ref-key"> in References
+  Side note         <div class="note"><p>Text.</p></div>
+  Image             <figure class="fig" data-title="Caption"><img src="plot.png" alt="What it shows"></figure>
+                    (put plot.png in this folder)
+  Scroll figure     see the scrolly section in ../embeddings/index.html
+  Numbers for footnotes, citations and the contents box are all automatic.
+================================================== -->
 
-    <!-- Display math goes on its own line. Use LaTeX for symbols and equations;
-         plain numbers stay in the running font, and code or data in <code>. -->
-    $$\mathrm{softmax}(s)_i = \frac{e^{s_i}}{\sum_j e^{s_j}}$$
+    <p>First paragraph.</p>
 
-    <h2>A section heading</h2>
+    <h2>First section</h2>
 
-    <div class="note"><p>A side note in a tinted box.</p></div>
+    <p>Text.</p>
 
-    <!-- A still image. data-title (optional) becomes its caption. Scroll figures go without one: the paragraphs explain them. -->
-    <figure class="fig" data-title="What this image shows">
-      <img src="../assets/example.png" alt="Describe the image">
-    </figure>
-
-    <!-- A scroll-driven section. Each .step paragraph sets attributes on the pinned figure:
-         data-fig-step="b"        → the figure gets step="b"
-         data-fig-highlight="@id" → value comes from the control with that id
-    <section class="scrolly">
-      <div class="story">
-        <p class="step" data-fig-step="a">First paragraph.</p>
-        <p class="step" data-fig-step="b">Second paragraph.</p>
-      </div>
-      <div class="pin">
-        <figure class="fig">
-          <your-figure step="a">
-            <script type="application/json">{ "your": "data" }</script>
-          </your-figure>
-        </figure>
-      </div>
-    </section>
-    -->
-
-    <p>Closing paragraph.</p>
-
-    <!-- References: numbered in this order. Cite with <a class="cite" href="#ref-id"></a>. -->
+    <!-- References: uncomment, list each source once. They're numbered in this order.
     <section class="references">
       <h2>References</h2>
       <ol>
-        <li id="ref-example">A. Author, B. Author. Title of the paper. <span class="venue">Venue</span>, 2026.</li>
+        <li id="ref-key">A. Author, B. Author. Title. <span class="venue">Venue</span>, 2027.</li>
       </ol>
     </section>
+    -->
   </article>
 
   <p class="post-end"><a href="../">← All writing</a></p>
