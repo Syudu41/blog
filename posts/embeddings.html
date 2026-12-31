@@ -56,7 +56,7 @@
       <div class="story">
         <p class="step" data-fig-step="table">Every token in the vocabulary gets its own row in an <b>embedding matrix</b>, $W_E$. Twelve tokens means twelve rows.</p>
         <p class="step" data-fig-step="table">Each row has three numbers, so the embedding dimension, $d$, is 3.<span class="footnote">Real models use far more. The smallest GPT-2 uses 768.</span> Training nudges these numbers so related tokens end up close together.</p>
-        <p class="step" data-fig-step="lookup">Our sentence becomes the token IDs $t$ = <code>[0, 1, 2, 3, 5]</code>. Picking those rows out of $W_E$ gives a <span data-hover="focus=x">5 × 3</span> matrix, $x$.</p>
+        <p class="step" data-fig-step="lookup">Our sentence becomes the token IDs $t$ = <code>[0, 1, 2, 3, 5]</code>. Picking those rows out of $W_E$ gives a 5&nbsp;×&nbsp;3 matrix, $x$.</p>
         <p class="step" data-fig-step="lookup" data-fig-highlight="@pick">Pick a token: <select id="pick" data-options-from="vocab" data-default="France"></select>. Its ID, its row in $W_E$, and its row in $x$ all light up together.</p>
         <p class="step" data-fig-step="lookup" data-fig-highlight="@pick">Tokens like <code>Paris</code> are in the vocabulary but not in our sentence, so they only light up in $W_E$.</p>
       </div>
