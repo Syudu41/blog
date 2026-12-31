@@ -4,7 +4,7 @@
    2. Figure captions      <figure class="fig" data-title="…">  (+ "view data" if it has JSON)
    3. Footnotes            <span class="footnote">Note text.</span>  → numbered, listed under "Notes"
    4. Citations            <a class="cite" href="#ref-id"></a>       → [n], from the References list
-      Cite this post       BibTeX block at the end, from the page's author, address, title and date
+      Cite this post       one-line citation at the end, from the page's author, address, title and date
    5. Math                 $inline$ and $$display$$, rendered in the LaTeX font (KaTeX).
                            Posts with math load KaTeX in <head>, so it renders before you see the page.
    6. Scroll-driven steps  <section class="scrolly"> … <p class="step" data-fig-step="…">
@@ -95,39 +95,19 @@
   const h1 = document.querySelector(".post-head h1");
   const published = document.querySelector(".post-head > time")?.getAttribute("datetime");
   if (article && article.dataset.cite !== "off" && author && canon && h1 && published) {
-    const [year, month] = published.split("-");
+    const year = published.slice(0, 4);
     const names = author.split(/\s+/);
     const last = names.pop();
     const first = names.join(" ");
     const title = h1.textContent.trim();
-    const slug = canon.split("/").pop().replace(/\.html$/, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
-    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-    const bib = [
-      `@misc{${last.toLowerCase()}${year}${slug},`,
-      `  author = {${last}, ${first}},`,
-      `  title  = {${title}},`,
-      `  year   = {${year}},`,
-      `  month  = ${months[Number(month) - 1]},`,
-      `  url    = {${canon}},`,
-      `  note   = {Blog post}`,
-      `}`,
-    ].join("\n");
     const initials = first.split(/\s+/).map((w) => w[0] + ".").join(" ");
 
     const section = document.createElement("section");
     section.className = "cite-this";
-    section.innerHTML = '<h2>Cite this post</h2><p class="cite-plain"></p><div class="bib"><pre></pre><button type="button">copy</button></div>';
-    const plain = section.querySelector(".cite-plain");
+    section.innerHTML = '<h2>Cite this post</h2><p class="cite-plain"></p>';
     const em = document.createElement("i");
     em.textContent = title;
-    plain.append(`${last}, ${initials} (${year}). `, em, `. ${canon}`);
-    section.querySelector("pre").textContent = bib;
-    const btn = section.querySelector("button");
-    btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(bib); btn.textContent = "copied"; }
-      catch { getSelection().selectAllChildren(section.querySelector("pre")); btn.textContent = "press ⌘/Ctrl+C"; }
-      setTimeout(() => { btn.textContent = "copy"; }, 2000);
-    });
+    section.querySelector(".cite-plain").append(`${last}, ${initials} (${year}). `, em, `. ${canon}`);
     article.append(section);
   }
 

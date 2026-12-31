@@ -61,7 +61,11 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .post-list a { text-decoration: none; }
 .post-list .summary { grid-column: 2; font-size: 15px; color: var(--muted); line-height: 1.5; }
 
-.site-footer { margin-top: 48px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
+/* homepage: the footer sits at the bottom of the window, however short the post list is */
+body.index { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body.index > * { width: 100%; }
+body.index > main { flex: 1; }
+.site-footer { margin-top: 48px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
 
 /* ---------- post ---------- */
 .post-head { margin-top: 36px; }
@@ -168,15 +172,7 @@ a.cite { font: 0.8em var(--mono); white-space: nowrap; }
   font-size: 15.5px; line-height: 1.55;
 }
 .notes h2, .references h2, .cite-this h2 { font-size: 19px; margin: 16px 0 10px; }
-.cite-this .cite-plain { margin: 0 0 12px; overflow-wrap: anywhere; }
-.cite-this .bib { position: relative; }
-.cite-this pre { margin: 0; font-size: 12.5px; padding-right: 72px; }
-.cite-this button {
-  position: absolute; top: 10px; right: 12px; font: 12.5px var(--mono); color: var(--muted);
-  background: none; border: 0; padding: 0; cursor: pointer;
-  text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px;
-}
-.cite-this button:hover { color: var(--accent); }
+.cite-this .cite-plain { margin: 0; overflow-wrap: anywhere; }
 .notes ol, .references ol { padding-left: 2.2em; margin: 0; }
 .notes li, .references li { margin-bottom: 0.6em; padding-left: 0.2em; }
 .notes li::marker, .references li::marker { font: 13px var(--mono); color: var(--muted); }
