@@ -1,6 +1,5 @@
 <!doctype html>
-<!-- Start a post with:  tools/new-post.sh my-post "Title" "Subtitle" "Tag, Tag"
-     It copies this folder to my-post/ and fills every {{…}} below. Then write inside <article>. -->
+<!-- TEMPLATE-ONLY: the page around every post. tools/md2post.py fills each {{…}} from the post's post.md. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -20,8 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:published_time" content="{{DATE}}">
-<!-- When you revise the post later: <meta property="article:modified_time" content="YYYY-MM-DD"> -->
-<meta name="twitter:card" content="summary_large_image">
+{{MODIFIED_META}}<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Red+Hat+Mono:wght@400;600&display=swap">
@@ -30,8 +28,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" defer></script>
 <script src="../site.js" defer></script>
-<!-- Figures this post uses, one line each: <script src="../figures/embedding-lookup.js" defer></script> -->
-</head>
+{{FIGURE_SCRIPTS}}</head>
 <body class="post">
 
 <header class="site-header wrap">
@@ -45,41 +42,13 @@
 <main class="wrap">
   <p class="post-back"><a href="../">← All writing</a></p>
   <div class="post-head" data-tags="{{TAGS}}">
-    <time datetime="{{DATE}}">{{DATE_LONG}}</time>
-    <!-- When you revise the post later: <span class="updated">· Updated <time datetime="YYYY-MM-DD">Month D, YYYY</time></span> -->
+    <time datetime="{{DATE}}">{{DATE_LONG}}</time>{{UPDATED}}
     <h1>{{TITLE}}</h1>
     <p class="subtitle">{{SUBTITLE}}</p>
   </div>
 
   <article>
-<!-- ================= WRITE BELOW =================
-  Paragraph         <p>Text.</p>
-  Section heading   <h2>Heading</h2>            (listed in the contents box on its own)
-  Inline math       $w_{t+1}$                     Display math, on its own line: $$ … $$
-  Code or data      <code>[0, 1, 2]</code>
-  Footnote          …a claim.<span class="footnote">The note.</span>
-  Citation          <a class="cite" href="#ref-key"></a>   + a matching <li id="ref-key"> in References
-  Side note         <div class="note"><p>Text.</p></div>
-  Image             <figure class="fig" data-title="Caption"><img src="plot.png" alt="What it shows"></figure>
-                    (put plot.png in this folder)
-  Scroll figure     see the scrolly section in ../embeddings/index.html
-  Numbers for footnotes, citations and the contents box are all automatic.
-================================================== -->
-
-    <p>First paragraph.</p>
-
-    <h2>First section</h2>
-
-    <p>Text.</p>
-
-    <!-- References: uncomment, list each source once. They're numbered in this order.
-    <section class="references">
-      <h2>References</h2>
-      <ol>
-        <li id="ref-key">A. Author, B. Author. Title. <span class="venue">Venue</span>, 2027.</li>
-      </ol>
-    </section>
-    -->
+{{ARTICLE}}
   </article>
 
   <p class="post-end"><a href="../">← All writing</a></p>

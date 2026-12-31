@@ -84,7 +84,7 @@
   }
 
   const head = document.querySelector(".post-head[data-tags]");
-  if (head) head.querySelector("time").after(tagLinks(tagsOf(head), "../"));
+  if (head) (head.querySelector(".updated") || head.querySelector("time")).after(tagLinks(tagsOf(head), "../"));
 
   const items = [...document.querySelectorAll(".post-list li[data-tags]")];
   if (items.length) {
