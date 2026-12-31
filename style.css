@@ -20,7 +20,7 @@
   --fig-text: var(--serif);
   --mono: "Red Hat Mono", Menlo, monospace;                  /* dates, code, data */
 
-  --page: 640px;      /* homepage width; posts widen this */
+  --page: 880px;      /* homepage width; posts widen this */
   --prose: 620px;     /* max width of a line of body text */
   color-scheme: light;
 }
@@ -34,7 +34,7 @@ body {
   font: 18px/1.65 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
-body.post { --page: 960px; }
+body.post { --page: 1120px; }   /* prose stays at --prose; the figure and margins get the room */
 
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
 /* hover: links turn blue with a solid underline */
@@ -57,7 +57,7 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 /* ---------- homepage ---------- */
 /* the big handwritten title; 15vw keeps it on one line on phones */
 .index .blog-title {
-  font: 700 clamp(44px, 15vw, 104px)/0.95 var(--display);
+  font: 700 clamp(44px, 15vw, 140px)/0.95 var(--display);
   letter-spacing: -0.01em; margin: 40px 0 8px;
 }
 /* "Blog" drops one line, starting about where it would on the first line
