@@ -53,9 +53,14 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 .site-header nav a { text-decoration: none; white-space: nowrap; }
 
 /* ---------- homepage ---------- */
-.index h1 {
+/* the big handwritten title (Caveat, loaded only on the homepage); 15vw keeps it on one line on phones */
+.index .blog-title {
+  font: 700 clamp(44px, 15vw, 104px)/0.95 "Caveat", "Bradley Hand", cursive;
+  letter-spacing: -0.01em; margin: 40px 0 8px;
+}
+.index .list-head {
   font: 600 24px/1.2 var(--display); letter-spacing: -0.01em;
-  margin: 44px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+  margin: 36px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
 }
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li { display: grid; grid-template-columns: 3ch 1fr auto; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
