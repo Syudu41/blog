@@ -47,6 +47,7 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
   display: flex; justify-content: space-between; align-items: baseline;
   gap: 16px; padding-top: 40px; padding-bottom: 8px;
 }
+.index .site-header { justify-content: flex-end; }   /* homepage: links only */
 /* name styled like the personal website: Roboto, bold first name, light last name */
 .site-header .name { text-decoration: none; font: 300 20px/1.2 var(--sans); white-space: nowrap; }
 .site-header .name b { font-weight: 700; }
