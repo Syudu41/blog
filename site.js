@@ -4,7 +4,6 @@
    2. Figure captions      <figure class="fig" data-title="…">  (+ "view data" if it has JSON)
    3. Footnotes            <span class="footnote">Note text.</span>  → numbered, listed under "Notes"
    4. Citations            <a class="cite" href="#ref-id"></a>       → [n], from the References list
-      Cite this post       one-line citation at the end, from the page's author, address, title and date
    5. Math                 $inline$ and $$display$$, rendered in the LaTeX font (KaTeX).
                            Posts with math load KaTeX in <head>, so it renders before you see the page.
    6. Scroll-driven steps  <section class="scrolly"> … <p class="step" data-fig-step="…">
@@ -85,31 +84,6 @@
     a.replaceWith(wrap);
     wrap.append(a, pop);
   });
-
-  /* ---------- cite this post ----------
-     Built from the page itself: <meta name="author">, <link rel="canonical">, the <h1>
-     and the first <time> in .post-head. Added at the very end of the post.
-     Add data-cite="off" to <article> to leave it out. */
-  const author = document.querySelector('meta[name="author"]')?.content.trim();
-  const canon = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
-  const h1 = document.querySelector(".post-head h1");
-  const published = document.querySelector(".post-head > time")?.getAttribute("datetime");
-  if (article && article.dataset.cite !== "off" && author && canon && h1 && published) {
-    const year = published.slice(0, 4);
-    const names = author.split(/\s+/);
-    const last = names.pop();
-    const first = names.join(" ");
-    const title = h1.textContent.trim();
-    const initials = first.split(/\s+/).map((w) => w[0] + ".").join(" ");
-
-    const section = document.createElement("section");
-    section.className = "cite-this";
-    section.innerHTML = '<h2>Cite this post</h2><p class="cite-plain"></p>';
-    const em = document.createElement("i");
-    em.textContent = title;
-    section.querySelector(".cite-plain").append(`${last}, ${initials} (${year}). `, em, `. ${canon}`);
-    article.append(section);
-  }
 
   /* ---------- table of contents ----------
      Built from the post's <h2> headings (including Notes and References).

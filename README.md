@@ -35,8 +35,6 @@ Then open <http://localhost:4321>.
 
 **Revising a post later:** add the line `<span class="updated">· Updated <time datetime="…">…</time></span>` after the date (it's in the template, commented out), and the matching `article:modified_time` line in the head.
 
-**Cite this post** (a one-line citation) is added at the end of every post on its own, from the author, address, title and date in the page. Add `data-cite="off"` to `<article>` to leave it out.
-
 ## Math, footnotes, references
 
 - **Math:** write LaTeX between `$…$` (inline) or `$$…$$` (display). It's rendered with KaTeX in the LaTeX font, only on pages that use it.

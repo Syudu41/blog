@@ -167,12 +167,11 @@ a.cite { font: 0.8em var(--mono); white-space: nowrap; }
 .fn-ref:hover .fn-pop, .fn-ref:focus-within .fn-pop,
 .cite-wrap:hover .cite-pop, .cite-wrap:focus-within .cite-pop { display: block; }
 
-.notes, .references, .cite-this {
+.notes, .references {
   max-width: var(--prose); margin-top: 40px; padding-top: 4px; border-top: 1px solid var(--rule);
   font-size: 15.5px; line-height: 1.55;
 }
-.notes h2, .references h2, .cite-this h2 { font-size: 19px; margin: 16px 0 10px; }
-.cite-this .cite-plain { margin: 0; overflow-wrap: anywhere; }
+.notes h2, .references h2 { font-size: 19px; margin: 16px 0 10px; }
 .notes ol, .references ol { padding-left: 2.2em; margin: 0; }
 .notes li, .references li { margin-bottom: 0.6em; padding-left: 0.2em; }
 .notes li::marker, .references li::marker { font: 13px var(--mono); color: var(--muted); }
