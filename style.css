@@ -10,8 +10,7 @@
   --accent: #B83D0B;        /* 5.3:1 on the background, passes for small text */
   --accent-soft: #FCE7DD;
   --link-hover: #1F5FAD;    /* blue, 6:1 on the background */
-  --mark: #DCE7F6;          /* pale blue marker: homepage swipe behind "Blog" */
-  --title-mark: #F4D35E;    /* deep yellow marker behind post titles */
+  --mark: #F4D35E;          /* deep yellow marker: post titles and the homepage swipe behind "Blog" */
   --code-bg: #ECEEF2;
   --note-bg: #EFF1F4;
 
@@ -115,7 +114,7 @@ body.index > main { flex: 1; }
 /* a marker stroke behind the lower half of the title, swiped in once on load;
    box-decoration-break repeats it on each line when the title wraps */
 .post-head h1 .mark {
-  background: linear-gradient(var(--title-mark), var(--title-mark)) 0 82% / 0% 44% no-repeat;
+  background: linear-gradient(var(--mark), var(--mark)) 0 82% / 0% 44% no-repeat;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.1em; margin: 0 -0.1em;
   animation: mark 1.3s 0.35s cubic-bezier(.4,.1,.2,1) forwards;
 }
