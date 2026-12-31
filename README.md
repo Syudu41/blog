@@ -13,7 +13,6 @@ assets/             images
 tools/              og-card.html + make-og.sh, which make those share images
 _template/          copy this folder to start a post
 embeddings/         example post, published at /blog/embeddings/
-posts/              redirects from the old /blog/posts/….html addresses
 ```
 
 Each post is a folder with an `index.html`, so its address is just its name.
