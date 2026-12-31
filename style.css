@@ -35,7 +35,8 @@ body {
 body.post { --page: 960px; }
 
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+/* hover: links go to full ink with a solid underline (no color shift) */
+a:hover { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--ink); }
 
 .wrap { max-width: var(--page); margin: 0 auto; padding: 0 16px; }
 
@@ -59,6 +60,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .post-list li { display: grid; grid-template-columns: 3ch 1fr auto; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .post-list .num, .post-list time { font: 13px/1.9 var(--mono); color: var(--muted); }
 .post-list a { text-decoration: none; }
+.post-list a:hover, .site-header a:hover { text-decoration: underline; }
 .post-list .summary { grid-column: 2; font-size: 15px; color: var(--muted); line-height: 1.5; }
 
 /* homepage: the footer sits at the bottom of the window, however short the post list is */
@@ -110,7 +112,7 @@ figure.fig figcaption {
 }
 .fig-links { display: inline-flex; gap: 12px; margin-left: 10px; font: 12.5px var(--mono); }
 .fig-links button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-.fig-links button:hover { color: var(--accent); }
+.fig-links button:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .fig-links button[aria-pressed="true"] { color: var(--accent); }
 .fig-data { display: none; max-height: 60vh; overflow: auto; text-align: left; margin: 0; }
 figure.fig.show-data > :not(figcaption):not(.fig-data) { display: none; }
@@ -139,7 +141,7 @@ article { position: relative; }
 .toc ol { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 1px solid var(--rule); }
 .toc li { margin: 0 0 6px; }
 .toc a { color: var(--muted); text-decoration: none; }
-.toc a:hover { color: var(--accent); }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
 @media (min-width: 1000px) {
   .toc { position: absolute; top: 4px; left: calc(var(--prose) + 56px); width: 230px; margin: 0; }
 }
@@ -184,7 +186,7 @@ a.cite { font: 0.8em var(--mono); white-space: nowrap; }
 article > :last-child { margin-bottom: 56px; }
 .post-end { max-width: var(--prose); margin: 0; padding: 20px 0 48px; border-top: 1px solid var(--rule); font: 14px var(--mono); }
 .post-end a { text-decoration: none; color: var(--muted); }
-.post-end a:hover { color: var(--accent); }
+.post-end a:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
