@@ -61,7 +61,6 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 /* "Blog" drops one line, starting about where it would on the first line
    (4.05em, a little left of "Sudarshan's " so the ring and brackets fit the column) */
 .index .blog-word { display: block; margin-left: 4.05em; color: var(--link-hover); position: relative; width: max-content; z-index: 0; }
-.index .title-l1 { display: inline-block; }
 /* marks around "Blog": hidden until site.js draws them (so with reduced motion, none show) */
 .blog-title svg { position: absolute; overflow: visible; pointer-events: none; }
 .blog-title path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
