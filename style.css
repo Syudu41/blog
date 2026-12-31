@@ -167,6 +167,16 @@ figure.fig figcaption {
 figure.fig.show-data > :not(figcaption):not(.fig-data) { display: none; }
 figure.fig.show-data > .fig-data { display: block; }
 
+/* tables (from | pipe | tables in post.md); wide ones scroll sideways inside their box */
+article > .table-wrap { max-width: var(--prose); overflow-x: auto; margin: 0 0 1.3em; }
+.table-wrap table { border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; min-width: 60%; }
+.table-wrap th, .table-wrap td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.table-wrap th { font-weight: 600; border-bottom-color: var(--muted); }
+.table-wrap .right { text-align: right; } .table-wrap .center { text-align: center; }
+
+/* a post with draft: true in its post.md (tools/md2post.py) */
+.draft-label { display: block; width: max-content; margin: 0 0 10px; padding: 3px 8px; border: 1px dashed var(--muted); border-radius: 3px; font: 12.5px var(--mono); color: var(--muted); }
+
 /* a figure described in post.md but not built yet (tools/md2post.py) */
 .fig-todo { border: 1.5px dashed var(--muted); border-radius: 4px; padding: 14px 16px; color: var(--muted); font-size: 15px; max-width: 460px; }
 .fig-todo-label { font: 600 12.5px var(--mono); color: var(--ink); margin-bottom: 6px; }

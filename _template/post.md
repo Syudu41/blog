@@ -15,6 +15,10 @@ Write the post below in Markdown, then convert it: ask Claude to "convert this p
   $w_{t+1}$                     inline math (LaTeX)
   $$\bar w = \sum_k w_k$$       display math, on its own line
   - item / 1. item              lists
+  | Model  | Accuracy |         table; the second row sets alignment
+  |--------|---------:|         (---: right, :---: center)
+  | FedAvg |     91.2 |
+  \$5                           a dollar sign (a bare $ starts math)
   > **Note:** text              tinted side-note box
   > text                        quotation
   ![Alt text](plot.png "Caption")    image (put plot.png in this folder)

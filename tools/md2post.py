@@ -239,6 +239,28 @@ def convert(body, slug):
                 i += 1
             out.append(f"<{tag}>" + "".join(f"<li>{inline(t, notes, cited)}</li>" for t in items) + f"</{tag}>")
             continue
+        if stripped.startswith("|") and i + 1 < len(lines) and re.fullmatch(r"\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?", lines[i + 1].strip()):
+            cells = lambda row: [c.strip() for c in row.strip().strip("|").split("|")]
+            head = cells(lines[i])
+            align = ["center" if c.startswith(":") and c.endswith(":") else "right" if c.endswith(":") else ""
+                     for c in cells(lines[i + 1])]
+            i += 2
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(cells(lines[i]))
+                i += 1
+            def row_html(row, tag):
+                out_cells = []
+                for n, c in enumerate(row):
+                    a = align[n] if n < len(align) else ""
+                    style = f' class="{a}"' if a else ""
+                    out_cells.append(f"<{tag}{style}>{inline(c, notes, cited)}</{tag}>")
+                return "<tr>" + "".join(out_cells) + "</tr>"
+            if scroll is not None:
+                sys.exit("tables can't go inside :::scroll")
+            out.append('<div class="table-wrap"><table>\n<thead>' + row_html(head, "th") + "</thead>\n<tbody>\n"
+                       + "\n".join(row_html(r, "td") for r in rows) + "\n</tbody>\n</table></div>")
+            continue
         if stripped.startswith("<"):                      # a raw HTML block, up to the next blank line
             block = []
             while i < len(lines) and lines[i].strip():
@@ -247,7 +269,7 @@ def convert(body, slug):
             out.append("\n".join(block))
             continue
         para = []
-        while i < len(lines) and lines[i].strip() and not re.match(r"(#{1,3}\s|```|>|:::|\$\$|([-*]|\d+\.)\s)", lines[i].strip()):
+        while i < len(lines) and lines[i].strip() and not re.match(r"(#{1,3}\s|```|>|:::|\$\$|\||([-*]|\d+\.)\s)", lines[i].strip()):
             para.append(lines[i].strip())
             i += 1
         emit("<p>" + inline(" ".join(para), notes, cited) + "</p>")
