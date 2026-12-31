@@ -64,11 +64,17 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 .post-list a:hover, .site-header a:hover { text-decoration: underline; }
 .post-list .tags { grid-column: 2; margin-top: 6px; }
 .tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-.tag { font: 12px/1 var(--mono); color: var(--muted); background: var(--code-bg); padding: 4px 7px; border-radius: 3px; text-decoration: none; }
+/* tag colors: one pair per research thread; any other tag stays gray. Add a line to color a new tag. */
+[data-tag="llms"]               { --t-fg: #5B3FA8; --t-bg: #ECE7F8; }
+[data-tag="federated-learning"] { --t-fg: #1E6B47; --t-bg: #E1F1E8; }
+[data-tag="security"]           { --t-fg: #8A4B00; --t-bg: #FBEEDB; }
+.tag { font: 12px/1 var(--mono); color: var(--t-fg, var(--muted)); background: var(--t-bg, var(--code-bg)); padding: 4px 7px; border-radius: 3px; text-decoration: none; }
+.tag:hover { color: var(--t-fg, var(--ink)); text-decoration: underline; text-decoration-color: currentColor; }
 .post-head .tags { margin-left: 10px; vertical-align: 1px; }
 .tag-filter { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 14px 0 4px; font: 13px var(--mono); }
-.tag-filter a { color: var(--muted); text-decoration: none; }
-.tag-filter a[aria-current="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); }
+.tag-filter a { color: var(--t-fg, var(--muted)); text-decoration: none; }
+.tag-filter a:hover { color: var(--t-fg, var(--ink)); text-decoration: underline; text-decoration-color: currentColor; }
+.tag-filter a[aria-current="true"] { color: var(--t-fg, var(--ink)); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1.5px; }
 .post-list .summary { grid-column: 2; font-size: 15px; color: var(--muted); line-height: 1.5; }
 
 /* homepage: the footer sits at the bottom of the window, however short the post list is */
@@ -195,15 +201,15 @@ article > :last-child { margin-bottom: 56px; }
 .post-end { max-width: var(--prose); margin: 0; padding: 20px 0 48px; border-top: 1px solid var(--rule); font: 14px var(--mono); }
 .post-end a { text-decoration: none; color: var(--muted); }
 .post-end a:hover { color: var(--link-hover); text-decoration: underline; }
+.post-back { margin: 28px 0 0; font: 14px var(--mono); }
+.post-back a { text-decoration: none; color: var(--muted); }
+.post-back a:hover { color: var(--link-hover); text-decoration: underline; }
 
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
   body { font-size: 17px; }
   .site-header { padding-top: 24px; gap: 12px; }
   .site-header nav { gap: 14px; font-size: 14px; }
-.post-back { margin: 28px 0 0; font: 14px var(--mono); }
-.post-back a { text-decoration: none; color: var(--muted); }
-.post-back a:hover { color: var(--link-hover); text-decoration: underline; }
   .post-back { margin-top: 20px; }
   .post-head { margin-top: 14px; }
   .post-head h1 { font-size: 28px; }

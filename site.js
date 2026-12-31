@@ -24,6 +24,7 @@
     tags.forEach((t) => {
       const a = document.createElement("a");
       a.className = "tag";
+      a.dataset.tag = slugTag(t);   // style.css colors each tag by this
       a.href = `${base}?tag=${slugTag(t)}`;
       a.textContent = t;
       box.append(a);
