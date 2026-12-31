@@ -36,6 +36,8 @@ The author writes in `my-post/post.md` (Markdown; the cheat sheet at its top lis
 
 - Change text in `post.md`, never in the built `index.html`; the next build overwrites it.
 - Read the `note:` lines the build prints and pass them on. Don't invent missing references.
+- New posts start as drafts (`draft: true` in the front matter): previewable, but off the homepage and README. Deleting the line publishes on the next build.
+- Dollar amounts are written `\$5`; a bare `$` starts math. Tables use the usual `| a | b |` pipe format.
 - `embeddings/` is older and hand-written HTML (no post.md); edit it directly if asked.
 
 ## Interactive figures

@@ -13,12 +13,12 @@ The author writes each post in `<post>/post.md`. That file is the source; `<post
 tools/new-post.sh <post> "Title" "Subtitle" "Tag, Tag"
 ```
 
-`<post>` is lowercase words joined by hyphens. This creates `<post>/post.md` (with a cheat sheet of the Markdown it understands) and builds the page.
+`<post>` is lowercase words joined by hyphens. This creates `<post>/post.md` (with a cheat sheet of the Markdown it understands) and builds the page. New posts start with `draft: true`: they preview normally but stay off the homepage and README, and search engines skip them. To publish, delete that line, set `date:` to the publish day, and convert again.
 
 ## Convert a post
 
 1. Run `python3 tools/md2post.py build <post>`. It writes `<post>/index.html`, updates the post's entries in `index.html` and `README.md`, and remakes the share image.
-2. Read every `note:` it prints. Unused footnotes, missing reference entries and unbuilt figures are reported there; tell the author about each one. Never fill in a missing reference yourself.
+2. Read every `note:` it prints. Unused footnotes, missing reference entries, unbuilt figures and lone `$` signs (dollar amounts must be written `\$5`) are reported there; tell the author about each one. Never fill in a missing reference yourself. If it stops with an error (such as a figure's `.json` that isn't valid JSON), report the file and line.
 3. Check it in the browser: start the `blog` preview from `.claude/launch.json` (or `python3 -m http.server 4321`) and open `http://localhost:4321/<post>/`. Look for console errors, `[?]` citations, math that didn't render, and check a phone width (375px).
 4. Report what changed and anything left to do. Don't commit unless asked; when asked, one commit per change with a short message.
 
