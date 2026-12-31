@@ -67,14 +67,16 @@ a:hover { color: var(--link-hover); text-decoration-line: underline; text-decora
 /* marks around "Blog": hidden until site.js draws them (so with reduced motion, none show) */
 .blog-title svg { position: absolute; overflow: visible; pointer-events: none; }
 .blog-title path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.blog-title .t-ring { left: -13%; top: -6%; width: 124%; height: 114%; }
-.blog-title .t-ring path { stroke: var(--link-hover); stroke-width: 3.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.blog-title .t-swipe { left: -6%; top: 36%; width: 112%; height: 56%; z-index: -1; }
+/* Mark positions are in em, measured from the Caveat letters themselves: "Blog" is inked from
+   x 0.07em to 1.52em and y 0.12em to 1.00em of its box (the slanted g runs past the box). */
+.blog-title .t-ring { left: -0.10em; top: 0.01em; width: 1.80em; height: 1.11em; }
+.blog-title .t-ring path { stroke: var(--link-hover); stroke-width: 3.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.blog-title .t-swipe { left: 0.02em; top: 0.52em; width: 1.52em; height: 0.40em; z-index: -1; }
 .blog-title .t-swipe path { fill: var(--blog-mark); transform: scaleX(0); }
-.blog-title .t-lb, .blog-title .t-rb { top: 10%; height: 88%; width: 0.22em; }
+.blog-title .t-lb, .blog-title .t-rb { top: 0.05em; height: 1.02em; width: 0.20em; }
 .blog-title .t-lb { left: -0.24em; }
-.blog-title .t-rb { right: -0.26em; }
-.blog-title .t-lb path, .blog-title .t-rb path { stroke: var(--ink); stroke-width: 3.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.blog-title .t-rb { left: 1.62em; }
+.blog-title .t-lb path, .blog-title .t-rb path { stroke: var(--ink); stroke-width: 3.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
 .index .list-head {
   font: 700 34px/1.1 var(--display);
   margin: 36px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule);

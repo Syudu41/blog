@@ -25,8 +25,9 @@
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const ease = "cubic-bezier(.45,.05,.35,1)";
     const run = (el, frames, ms) => el.animate(frames, { duration: ms, easing: ease, fill: "forwards" }).finished;
-    const draw = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
-    const undraw = [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }];
+    // lines are also faded fully out once erased, or their round ends would linger as dots
+    const draw = [{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }];
+    const undraw = [{ strokeDashoffset: 0, opacity: 1 }, { strokeDashoffset: 1, opacity: 1, offset: 0.97 }, { strokeDashoffset: 1, opacity: 0 }];
     const shown = "inset(-20% -5% -30% 0)", gone = "inset(-20% 100% -30% 0)";
     const HOLD = 2600, GAP = 600;
 
