@@ -33,6 +33,8 @@ Then open <http://localhost:4321>.
 5. Write paragraphs in `<p>` tags. Images go in `assets/`.
 6. Add a line for it at the top of the list in `index.html`.
 
+**Tags:** give the post's `.post-head` and its `<li>` in `index.html` the same `data-tags="Federated learning, Security"`. They show as links, and the homepage gets a filter row built from them (`?tag=security`).
+
 **Revising a post later:** add the line `<span class="updated">· Updated <time datetime="…">…</time></span>` after the date (it's in the template, commented out), and the matching `article:modified_time` line in the head.
 
 ## Math, footnotes, references

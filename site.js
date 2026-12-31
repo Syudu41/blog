@@ -1,6 +1,7 @@
 /* ==========================================================================
    Shared behavior for every page. Posts don't need their own scripts.
 
+   1. Tags                 data-tags="LLMs, Security" on .post-head and the post's <li> in index.html
    2. Figure captions      <figure class="fig" data-title="…">  (+ "view data" if it has JSON)
    3. Footnotes            <span class="footnote">Note text.</span>  → numbered, listed under "Notes"
    4. Citations            <a class="cite" href="#ref-id"></a>       → [n], from the References list
@@ -11,6 +12,62 @@
    ========================================================================== */
 (() => {
   const article = document.querySelector("article");
+
+  /* ---------- 1. tags ----------
+     data-tags="Federated learning, Security" on a post's .post-head and on its <li> in
+     index.html. They show as links; on the homepage, ?tag=security shows only those posts. */
+  const slugTag = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const tagsOf = (el) => (el.dataset.tags || "").split(",").map((t) => t.trim()).filter(Boolean);
+  const tagLinks = (tags, base) => {
+    const box = document.createElement("span");
+    box.className = "tags";
+    tags.forEach((t) => {
+      const a = document.createElement("a");
+      a.className = "tag";
+      a.href = `${base}?tag=${slugTag(t)}`;
+      a.textContent = t;
+      box.append(a);
+    });
+    return box;
+  };
+  const head = document.querySelector(".post-head[data-tags]");
+  if (head) head.querySelector("time").after(tagLinks(tagsOf(head), "../"));
+
+  const items = [...document.querySelectorAll(".post-list li[data-tags]")];
+  if (items.length) {
+    const all = new Map();
+    items.forEach((li) => {
+      tagsOf(li).forEach((t) => all.set(slugTag(t), t));
+      li.append(tagLinks(tagsOf(li), "./"));
+    });
+    const bar = document.createElement("nav");
+    bar.className = "tag-filter";
+    bar.setAttribute("aria-label", "Filter by topic");
+    const show = (slug) => {
+      if (!all.has(slug)) slug = "";   // unknown or missing tag: show everything
+      items.forEach((li) => { li.hidden = !!slug && !tagsOf(li).map(slugTag).includes(slug); });
+      bar.querySelectorAll("a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.tag === (slug || ""))));
+    };
+    [["", "All"], ...all].forEach(([slug, name]) => {
+      const a = document.createElement("a");
+      a.href = slug ? `?tag=${slug}` : "./";
+      a.dataset.tag = slug;
+      a.textContent = name;
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        history.replaceState(null, "", a.href);
+        show(slug);
+      });
+      bar.append(a);
+    });
+    document.querySelector(".post-list").before(bar);
+    show(new URLSearchParams(location.search).get("tag"));
+    document.querySelectorAll(".post-list .tag").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      history.replaceState(null, "", a.href);
+      show(new URL(a.href).searchParams.get("tag"));
+    }));
+  }
 
   /* ---------- 2. figure captions: title + "view data" ---------- */
   document.querySelectorAll("figure.fig").forEach((fig) => {
